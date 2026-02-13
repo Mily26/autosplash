@@ -16,5 +16,9 @@ siempre compila para verificar errores luego de editar el frontend
 	- / => Home (título Autosplash + carrusel)
 	- /auto/:id => detalle de auto
 - carrusel implementado para mostrar 2 autos por vista y avanzar automáticamente por pares de derecha a izquierda
+- Home ahora incluye, debajo del carrusel, una grilla con todos los autos disponibles
+- los precios del frontend se muestran en pesos argentinos (ARS) en Home, carrusel y detalle
+- seed de autos actualizado con más modelos comercializados en Argentina y valores en ARS
+- inicialización de DB ahora es idempotente: inserta autos faltantes del seed aunque la tabla ya tenga datos
 - para levantar backend local usar:
 	- .\\autosplash-back\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --app-dir autosplash-back
