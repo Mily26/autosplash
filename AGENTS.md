@@ -16,6 +16,12 @@ siempre compila para verificar errores luego de editar el frontend
 - frontend con navegación por rutas sin librería externa:
 	- / => Home (título Autosplash + carrusel)
 	- /auto/:id => detalle de auto
+	- /admin/autos/:id/editar => edición de auto (panel admin sin login)
+- edición de autos integrada end-to-end:
+	- backend: PUT /cars/{car_id} actualiza marca, modelo, anio, kilometraje, precio, image_url
+	- frontend: nueva página autosplash-front/src/pages/CarEdit.tsx con carga inicial, validación básica y guardado
+	- acceso a editar desde Home y desde detalle de auto
+- botón "Editar auto" ajustado para mantener contraste y consistencia visual con los botones principales (mismo esquema oscuro y hover)
 - carrusel implementado para mostrar 2 autos por vista y avanzar automáticamente por pares de derecha a izquierda
 - Home ahora incluye, debajo del carrusel, una grilla con todos los autos disponibles
 - los precios del frontend se muestran en pesos argentinos (ARS) en Home, carrusel y detalle
