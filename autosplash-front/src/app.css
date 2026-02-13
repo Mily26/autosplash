@@ -24,21 +24,31 @@
 
 .carousel {
   width: 100%;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
+  overflow: hidden;
 }
 
 .carousel-track {
   display: flex;
+  transition: transform 500ms ease;
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
 .car-card {
-  flex: 0 0 320px;
   border: 1px solid #d0d5dd;
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
+}
+
+.car-card-empty {
+  visibility: hidden;
 }
 
 .car-image {
