@@ -18,6 +18,10 @@ siempre compila para verificar errores luego de editar el frontend
 - carrusel implementado para mostrar 2 autos por vista y avanzar automáticamente por pares de derecha a izquierda
 - Home ahora incluye, debajo del carrusel, una grilla con todos los autos disponibles
 - los precios del frontend se muestran en pesos argentinos (ARS) en Home, carrusel y detalle
+- manejo de imágenes con fallback en frontend para evitar roturas por 404 externos:
+	- placeholder local en autosplash-front/public/car-placeholder.svg
+	- componente reutilizable autosplash-front/src/components/CarImage.tsx con onError
+	- aplicado en carrusel, grilla de Home y detalle de auto
 - seed de autos actualizado con más modelos comercializados en Argentina y valores en ARS
 - inicialización de DB ahora es idempotente: inserta autos faltantes del seed aunque la tabla ya tenga datos
 - para levantar backend local usar:
