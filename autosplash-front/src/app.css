@@ -27,6 +27,21 @@
   overflow: hidden;
 }
 
+.car-grid-section {
+  margin-top: 2rem;
+}
+
+.car-grid-section h2 {
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .carousel-track {
   display: flex;
   transition: transform 500ms ease;
@@ -106,4 +121,17 @@
 .detail-card h1 {
   text-align: left;
   margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .car-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .carousel-slide,
+  .car-grid {
+    grid-template-columns: 1fr;
+  }
 }

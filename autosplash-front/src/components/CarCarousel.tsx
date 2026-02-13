@@ -11,9 +11,9 @@ const CARS_PER_SLIDE = 2
 const AUTOPLAY_INTERVAL_MS = 3500
 
 function formatPrice(price: number) {
-  return new Intl.NumberFormat('es-MX', {
+  return new Intl.NumberFormat('es-AR', {
     style: 'currency',
-    currency: 'MXN',
+    currency: 'ARS',
     maximumFractionDigits: 0,
   }).format(price)
 }

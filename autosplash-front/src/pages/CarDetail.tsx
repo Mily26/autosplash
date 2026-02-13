@@ -9,9 +9,9 @@ interface CarDetailProps {
 }
 
 function formatPrice(price: number) {
-  return new Intl.NumberFormat('es-MX', {
+  return new Intl.NumberFormat('es-AR', {
     style: 'currency',
-    currency: 'MXN',
+    currency: 'ARS',
     maximumFractionDigits: 0,
   }).format(price)
 }
