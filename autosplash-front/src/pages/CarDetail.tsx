@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 
 import { fetchCarById } from '../api/cars'
+import { CarImage } from '../components/CarImage'
 import type { Car } from '../types/car'
 
 interface CarDetailProps {
@@ -60,10 +61,11 @@ export function CarDetail({ carId, onGoHome }: CarDetailProps) {
 
       {!loading && !error && car && (
         <article class="detail-card">
-          <img
+          <CarImage
             class="detail-image"
             src={car.image_url}
             alt={`${car.marca} ${car.modelo}`}
+            loading="lazy"
           />
           <h1>{car.marca} {car.modelo}</h1>
           <p><strong>Marca:</strong> {car.marca}</p>

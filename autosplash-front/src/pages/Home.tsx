@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 
 import { fetchCars } from '../api/cars'
 import { CarCarousel } from '../components/CarCarousel'
+import { CarImage } from '../components/CarImage'
 import type { Car } from '../types/car'
 
 interface HomeProps {
@@ -63,7 +64,7 @@ export function Home({ onViewCar }: HomeProps) {
             <div class="car-grid">
               {cars.map((car) => (
                 <article class="car-card" key={`grid-${car.id}`}>
-                  <img
+                  <CarImage
                     class="car-image"
                     src={car.image_url}
                     alt={`${car.marca} ${car.modelo}`}

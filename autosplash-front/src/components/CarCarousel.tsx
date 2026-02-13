@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 
 import type { Car } from '../types/car'
+import { CarImage } from './CarImage'
 
 interface CarCarouselProps {
   cars: Car[]
@@ -57,7 +58,7 @@ export function CarCarousel({ cars, onViewCar }: CarCarouselProps) {
           <div class="carousel-slide" key={`slide-${slideIndex}`}>
             {slideCars.map((car) => (
               <article class="car-card" key={car.id}>
-                <img
+                <CarImage
                   class="car-image"
                   src={car.image_url}
                   alt={`${car.marca} ${car.modelo}`}
