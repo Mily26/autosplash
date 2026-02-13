@@ -1,0 +1,1 @@
+c:\Users\desir\source\repos\autosplash\autosplash-back\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --app-dir c:\Users\desir\source\repos\autosplash\autosplash-back
