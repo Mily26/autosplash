@@ -7,6 +7,7 @@ import type { Car } from '../types/car'
 
 interface HomeProps {
   onViewCar: (carId: number) => void
+  onEditCar: (carId: number) => void
 }
 
 function formatPrice(price: number) {
@@ -17,7 +18,7 @@ function formatPrice(price: number) {
   }).format(price)
 }
 
-export function Home({ onViewCar }: HomeProps) {
+export function Home({ onViewCar, onEditCar }: HomeProps) {
   const [cars, setCars] = useState<Car[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -77,6 +78,9 @@ export function Home({ onViewCar }: HomeProps) {
                     <p><strong>Precio:</strong> {formatPrice(car.precio)}</p>
                     <button type="button" onClick={() => onViewCar(car.id)}>
                       Ver auto
+                    </button>
+                    <button type="button" class="edit-button" onClick={() => onEditCar(car.id)}>
+                      Editar auto
                     </button>
                   </div>
                 </article>

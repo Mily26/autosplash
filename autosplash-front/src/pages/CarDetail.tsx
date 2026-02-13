@@ -7,6 +7,7 @@ import type { Car } from '../types/car'
 interface CarDetailProps {
   carId: number
   onGoHome: () => void
+  onEditCar: (carId: number) => void
 }
 
 function formatPrice(price: number) {
@@ -17,7 +18,7 @@ function formatPrice(price: number) {
   }).format(price)
 }
 
-export function CarDetail({ carId, onGoHome }: CarDetailProps) {
+export function CarDetail({ carId, onGoHome, onEditCar }: CarDetailProps) {
   const [car, setCar] = useState<Car | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -73,6 +74,9 @@ export function CarDetail({ carId, onGoHome }: CarDetailProps) {
           <p><strong>Año:</strong> {car.anio}</p>
           <p><strong>Kilometraje:</strong> {car.kilometraje.toLocaleString()} km</p>
           <p><strong>Precio:</strong> {formatPrice(car.precio)}</p>
+          <button type="button" class="edit-button" onClick={() => onEditCar(car.id)}>
+            Editar auto
+          </button>
         </article>
       )}
     </main>

@@ -11,6 +11,7 @@ siempre compila para verificar errores luego de editar el frontend
 	- GET /health
 	- GET /cars
 	- GET /cars/{car_id}
+	- PUT /cars/{car_id}
 - modelo de auto actual: id, marca, modelo, anio, kilometraje, precio, image_url
 - frontend con navegación por rutas sin librería externa:
 	- / => Home (título Autosplash + carrusel)

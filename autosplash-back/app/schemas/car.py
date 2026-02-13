@@ -9,3 +9,12 @@ class CarResponse(BaseModel):
     kilometraje: int
     precio: float
     image_url: str
+
+
+class CarUpdateRequest(BaseModel):
+    marca: str
+    modelo: str
+    anio: int
+    kilometraje: int
+    precio: float
+    image_url: str

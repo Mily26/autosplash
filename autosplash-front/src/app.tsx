@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 
+import { CarEdit } from './pages/CarEdit'
 import { CarDetail } from './pages/CarDetail'
 import { Home } from './pages/Home'
 import './app.css'
@@ -21,6 +22,14 @@ export function App() {
     return Number(matchedRoute[1])
   }, [path])
 
+  const currentEditCarId = useMemo(() => {
+    const matchedRoute = path.match(/^\/admin\/autos\/(\d+)\/editar$/)
+    if (!matchedRoute) {
+      return null
+    }
+    return Number(matchedRoute[1])
+  }, [path])
+
   const navigateTo = (nextPath: string) => {
     if (window.location.pathname === nextPath) {
       return
@@ -30,8 +39,23 @@ export function App() {
   }
 
   if (currentCarId !== null) {
-    return <CarDetail carId={currentCarId} onGoHome={() => navigateTo('/')} />
+    return (
+      <CarDetail
+        carId={currentCarId}
+        onGoHome={() => navigateTo('/')}
+        onEditCar={(carId) => navigateTo(`/admin/autos/${carId}/editar`)}
+      />
+    )
   }
 
-  return <Home onViewCar={(carId) => navigateTo(`/auto/${carId}`)} />
+  if (currentEditCarId !== null) {
+    return <CarEdit carId={currentEditCarId} onGoHome={() => navigateTo('/')} />
+  }
+
+  return (
+    <Home
+      onViewCar={(carId) => navigateTo(`/auto/${carId}`)}
+      onEditCar={(carId) => navigateTo(`/admin/autos/${carId}/editar`)}
+    />
+  )
 }
